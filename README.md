@@ -1,61 +1,75 @@
-# Air Drawing with Hand Gestures 🖐️
+# Air Drawing with Hand Gestures
 
-Draw in the air using your webcam, Python, OpenCV, and MediaPipe.
+Draw on a shared screen with one hand and a webcam. Air Drawing Studio uses MediaPipe to track hand landmarks and OpenCV to render the canvas in real time. Switch between the live camera view and a clean paper view, then save your artwork as a PNG. The app runs locally and needs no account or API key.
 
-## Features
-- Real-time hand landmark tracking
-- Index finger: draw
-- Index + middle fingers: move without drawing
-- Closed four fingers: erase
-- Four fingers raised: clear canvas
-- Keyboard shortcuts for colors and brush size
-- Save drawings as PNG files
+## Run it
 
-## Requirements
-- Python 3.10 or 3.11 recommended
-- Webcam
-- Windows, macOS, or Linux
+Use a desktop computer with Python 3.11 and a webcam. Python 3.11 is recommended for the MediaPipe dependencies. The setup below assumes a fresh clone and an internet connection to install packages. After installation, the demo runs offline.
 
-## Install (Windows)
+### Windows PowerShell
 
 ```powershell
 git clone https://github.com/rebiyamalik/-Air-Drawing-with-Hand-Gestures.git
 cd -Air-Drawing-with-Hand-Gestures
-python -m venv venv
-venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python src/main.py
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src/main.py
 ```
 
-## Gestures
+### macOS or Linux
+
+```bash
+git clone https://github.com/rebiyamalik/-Air-Drawing-with-Hand-Gestures.git
+cd -Air-Drawing-with-Hand-Gestures
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python src/main.py
+```
+
+## Gesture and keyboard controls
+
+Face your palm toward the camera and keep your whole hand in frame. The app reads your four fingers and ignores the thumb.
 
 | Gesture | Action |
 | --- | --- |
-| Index finger raised | Draw |
-| Index + middle fingers raised | Move pointer |
-| Four fingers folded | Erase |
-| Four fingers raised | Clear canvas |
+| Index finger up | Draw with the index fingertip |
+| Index and middle fingers up | Reposition the cursor with the brush lifted |
+| Closed fist | Erase where the cursor appears over your knuckles |
+| Open palm for about 1.4 seconds | Clear the canvas after the progress bar fills |
 
-The detector uses index, middle, ring, and pinky fingers and ignores the thumb because thumb orientation changes with hand rotation.
-
-## Keyboard shortcuts
+Click the app window so it receives keyboard input.
 
 | Key | Action |
 | --- | --- |
-| 1-5 | Choose blue, green, red, yellow, or white |
-| + / - | Increase / decrease brush size |
-| C | Clear canvas |
-| S | Save PNG in `output/` |
-| Q / Esc | Quit |
+| `1`–`6` | Blue, green, red, yellow, white, and dark ink |
+| `+` / `-` | Change brush size |
+| `V` | Switch between webcam overlay and paper view while the camera tracks your hand |
+| `S` | Save the artwork as a PNG in the project's `output/` folder |
+| `C` | Clear immediately |
+| `Q` / `Esc` | Quit |
 
-## Troubleshooting
-- If the webcam does not open, close other camera apps, check Windows camera permissions, or try changing camera index from 0 to 1.
-- If MediaPipe installation fails, use Python 3.10 or 3.11 in a fresh virtual environment.
-- Run locally on a desktop because OpenCV GUI windows may not work in headless terminals.
+Saved PNGs contain the drawing on paper, without the camera image or any controls. White ink is easiest to see in camera view.
 
-## Project status
-Initial prototype. Gesture detection may need tuning for different lighting, camera angles, and hand positions.
+## One-minute live demo
+
+1. **Introduce the project.** “My webcam tracks hand landmarks, and the app turns those landmarks into drawing commands.”
+2. **Draw a shape.** Raise only your index finger and draw a wave. Raise your middle finger too to move without drawing.
+3. **Change the drawing.** Press `3` for red, add a second stroke, then use a closed fist to erase part of it.
+4. **Show the result.** Press `V` for paper view and `S` to save the drawing. Show the PNG from the `output/` folder.
+5. **Reset the canvas.** Hold an open palm and let the audience watch the progress bar fill.
+
+## Camera and display help
+
+- **Webcam unavailable** — Allow camera access for desktop apps and close video-call software. For an external webcam, append `--camera 1` to the launch command.
+- **Presenting without a camera** — Append `--mouse` to start in mouse mode. Drag with the left button to draw or the right button to erase. The app also switches to mouse mode if it cannot open or read the camera.
+- **Tracking drops** — Use front lighting, keep your fingers visible and slow down while switching gestures. Try the wave once on the presentation laptop.
+- **No window appears on Linux** — Run from a desktop session with X11 or XWayland and the OpenGL runtime installed. The OpenCV window needs a desktop session.
+- **OpenCV import or display conflicts** — Use a fresh virtual environment and install from `requirements.txt`. Use the GUI-enabled `opencv-contrib-python` package included there.
+
+## Run the regression checks
+
+From the project root, use the virtual environment's Python to run `python -m unittest discover -s tests`. The checks work without a camera or desktop session.
 
 ## License
+
 MIT
